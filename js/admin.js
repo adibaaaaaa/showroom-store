@@ -102,13 +102,15 @@
         <img src="${esc(p.front)}" alt="">
         <div class="pinfo"><strong>${esc(p.name)}</strong><small>${esc(p.category || '—')} · ${esc(p.sizes.join(' / '))}</small></div>
         <span class="pprice">${Store.money(p.price)}</span>
-        <label class="switch" title="Show on hang rail"><input type="checkbox" data-rail ${p.onRail !== false ? 'checked' : ''}><span></span> Rail</label>
+        <label class="switch ${p.side ? '' : 'off'}" title="${p.side ? 'Show on hang rail' : 'Add a side photo to hang it on the rail'}"><input type="checkbox" data-rail ${p.side && p.onRail !== false ? 'checked' : ''} ${p.side ? '' : 'disabled'}><span></span> Rail</label>
         <button class="btn-line sm" data-edit>Edit</button>
       </div>`).join('') || '<p class="empty">No products yet. Click “Add product”.</p>';
   }
   plist.addEventListener('change', e => {
     const r = e.target.closest('.prow'); if (!r || !e.target.matches('[data-rail]')) return;
-    D.products[+r.dataset.i].onRail = e.target.checked; save(e.target.checked ? 'Shown on hang rail' : 'Removed from hang rail');
+    const p = D.products[+r.dataset.i];
+    if (!p.side) { e.target.checked = false; return toast('Add a side photo first — only side-on pieces can hang on the rail'); }
+    p.onRail = e.target.checked; save(e.target.checked ? 'Shown on hang rail' : 'Removed from hang rail');
   });
   plist.addEventListener('click', e => { const r = e.target.closest('.prow'); if (r && e.target.closest('[data-edit]')) openEditor(+r.dataset.i); });
   // drag reorder
@@ -133,6 +135,7 @@
     form.desc.value = p.desc || ''; form.onRail.checked = p.onRail !== false;
     imgs = { front: p.front, back: p.back, side: p.side || '' };
     $$('.img-slot', form).forEach(s => { const v = imgs[s.dataset.slot]; const im = $('img', s); im.src = v || ''; s.classList.toggle('has', !!v); });
+    form.onRail.checked = !!imgs.side && p.onRail !== false; syncRailOption();
     $('[data-delete-product]').hidden = i === null;
     editor.hidden = false; requestAnimationFrame(() => editor.classList.add('open'));
   }
@@ -144,12 +147,22 @@
     const slot = inp.closest('.img-slot');
     const url = await processImage(f, { removeBg: $('[data-remove-bg]').checked });
     imgs[slot.dataset.slot] = url; $('img', slot).src = url; slot.classList.add('has'); inp.value = '';
+    if (slot.dataset.slot === 'side') { form.onRail.checked = true; syncRailOption(); }
   }));
+  // the rail only takes pieces with a side photo
+  const railNote = $('[data-rail-note]');
+  function syncRailOption() {
+    const ok = !!imgs.side;
+    form.onRail.disabled = !ok; if (!ok) form.onRail.checked = false;
+    form.onRail.closest('label').classList.toggle('off', !ok);
+    railNote.hidden = ok;
+  }
   form.addEventListener('click', e => {
     const b = e.target.closest('[data-rm-slot]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     const slot = b.closest('.img-slot'); imgs[b.dataset.rmSlot] = '';
     $('img', slot).removeAttribute('src'); slot.classList.remove('has');
+    if (b.dataset.rmSlot === 'side') syncRailOption();
   });
   function parseColors(txt) {
     return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
@@ -163,7 +176,7 @@
     const data = {
       name: form.name.value.trim(), price: Number(form.price.value) || 0, category: form.category.value.trim(),
       sizes: form.sizes.value.split(',').map(s => s.trim()).filter(Boolean), colors: parseColors(form.colors.value),
-      desc: form.desc.value.trim(), onRail: form.onRail.checked, front: imgs.front, back: imgs.back || '', side: imgs.side || ''
+      desc: form.desc.value.trim(), onRail: form.onRail.checked && !!imgs.side, front: imgs.front, back: imgs.back || '', side: imgs.side || ''
     };
     if (!data.colors.length) data.colors = [{ name: 'Default', hex: '#cccccc' }];
     // keep per-colour photos (colourways) for colours that still exist
@@ -171,7 +184,7 @@
       const old = D.products[editing].colors || [];
       data.colors = data.colors.map(c => { const o = old.find(x => x.name.toLowerCase() === c.name.toLowerCase()); return o && o.image ? Object.assign({}, o, c) : c; });
       // the first colour's photo is the one on the hanger — keep it in sync with the uploaded front/back
-      if (data.colors[0].image) { data.colors[0].image = data.front; data.colors[0].back = data.back || data.colors[0].back || ''; data.colors[0].side = data.side || data.colors[0].side || ''; }
+      if (data.colors[0].image) { data.colors[0].image = data.front; data.colors[0].back = data.back || data.colors[0].back || ''; data.colors[0].side = data.side; }
     }
     if (editing === null) D.products.unshift(Object.assign({ id: Store.uid('p') }, data));
     else Object.assign(D.products[editing], data);

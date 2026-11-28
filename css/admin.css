@@ -104,3 +104,7 @@ label.check { display: flex !important; align-items: center; gap: 8px; font-size
 .tips { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
 .tips strong { display: block; color: var(--ink); margin-bottom: 6px; }
 .tips ul { margin: 0 0 8px 18px; display: grid; gap: 4px; }
+
+.switch.off { opacity: .45; cursor: not-allowed; }
+label.check.off { color: var(--muted); }
+.rail-note { font-size: 12px; color: var(--ink-2); background: #fff7f2; border: 1px solid #f3d4c4; border-radius: 8px; padding: 8px 12px; }

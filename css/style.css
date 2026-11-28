@@ -75,14 +75,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .hanger.front .face-img { opacity: 1; transform: translateX(-50%) rotateY(0deg) translateZ(24px); transition: transform .62s cubic-bezier(.2, .9, .3, 1.15) .28s, opacity .08s .28s; }
 .rail.has-front .hanger:not(.front) .side-img { filter: drop-shadow(0 12px 12px rgba(0,0,0,.12)) brightness(.86); }
 
-/* ---- no side photo yet: hangs facing you, naturally; touching lifts it forward ---- */
-.hanger.no-side { flex-basis: calc(var(--gw) * .74); }
-.hanger.no-side.front { flex-basis: calc(var(--gw) * 1.02); }
-.front-only .face-img { width: calc(var(--gw) * .7); opacity: 1; transform: translateX(-50%); filter: drop-shadow(0 12px 12px rgba(0,0,0,.14)) brightness(.97);
-  transition: width .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1), filter .5s; }
-.hanger.no-side.front .face-img { width: var(--gw); transform: translateX(-50%) translateZ(24px); filter: drop-shadow(0 20px 20px rgba(0,0,0,.18)); transition: width .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1), filter .5s; }
-.rail.has-front .hanger.no-side:not(.front) .face-img { filter: drop-shadow(0 12px 12px rgba(0,0,0,.12)) brightness(.86); }
-
 /* small paper price tag on a string, off the hook — shows when the piece faces you */
 .hanger .tag { position: absolute; z-index: 6; top: 22px; left: 6px; background: #fff; border-radius: 2px; padding: 3px 6px 3px 9px; font-size: 8px; line-height: 1.25; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.06); transform: translateZ(60px) rotate(var(--tilt, 6deg)) scale(.82); transform-origin: 0 50%; opacity: 1; transition: opacity .35s, transform .6s var(--ease); white-space: nowrap; pointer-events: none; }
 .hanger .tag::before { content: ''; position: absolute; left: 3px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
