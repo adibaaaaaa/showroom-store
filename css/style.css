@@ -37,25 +37,30 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @keyframes bump { 40% { transform: scale(1.35); background: var(--accent); } }
 
 /* ---------- 01 hang rail ---------- */
-.rail-section { background: var(--paper); padding: 28px 0 56px; text-align: center; overflow: hidden; }
-.eyebrow-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 26px; }
+.rail-section { background: var(--paper); padding: 26px 0 50px; text-align: center; overflow: hidden; }
+.eyebrow-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 30px; }
 .eyebrow-sep { width: 1px; height: 12px; background: var(--rail); }
-.rail-wrap { position: relative; padding-top: 6px; }
-.rail-bar { position: absolute; left: 0; right: 0; top: 10px; height: 7px; background: linear-gradient(#efeeeb, #c9c8c4 55%, #e6e5e1); box-shadow: 0 2px 4px rgba(0,0,0,.06); }
-.rail { position: relative; display: flex; justify-content: safe center; align-items: flex-start; gap: clamp(0px, .6vw, 10px); padding: 0 clamp(8px, 3vw, 40px); overflow-x: auto; scrollbar-width: none; min-height: clamp(280px, 34vw, 440px); }
+/* one thin brushed-steel rail across the full width */
+.rail-wrap { position: relative; --gw: clamp(88px, 9.6vw, 152px); }
+.rail-bar { position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 1; background: linear-gradient(#f3f3f1 0%, #cfcfcb 45%, #a9a8a4 60%, #dcdbd8 100%); box-shadow: 0 3px 6px -2px rgba(0,0,0,.18); }
+.rail { position: relative; display: flex; justify-content: safe center; align-items: flex-start; gap: clamp(2px, .5vw, 8px); padding: 0 clamp(10px, 3vw, 40px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; min-height: calc(var(--gw) * 1.72); scroll-snap-type: x proximity; }
 .rail::-webkit-scrollbar { display: none; }
-.hanger { position: relative; flex: 0 0 auto; width: clamp(92px, 8.4vw, 140px); padding-top: 4px; transform-origin: 50% 4px; transition: transform .5s var(--ease), filter .4s; display: flex; flex-direction: column; align-items: center; animation: drop .9s var(--ease) both; animation-delay: var(--d); }
-@keyframes drop { from { transform: translateY(-30px); opacity: 0; } }
-.hanger .hook { width: 16px; height: 24px; color: #9a9893; position: relative; z-index: 2; margin-bottom: -2px; flex: 0 0 auto; }
-.hanger img { width: 100%; height: clamp(200px, 25vw, 330px); object-fit: contain; object-position: top center; filter: drop-shadow(0 14px 14px rgba(0,0,0,.12)); pointer-events: none; user-select: none; }
-.hanger .tag { position: absolute; z-index: 3; top: 26px; right: 10%; background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 3px 6px; font-size: 8.5px; line-height: 1.2; text-align: left; box-shadow: 0 2px 6px rgba(0,0,0,.08); transform: rotate(6deg); transform-origin: top left; transition: transform .4s var(--ease); }
-.hanger .tag span { display: block; color: var(--muted); max-width: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hanger .tag b { font-weight: 600; }
-.hanger:hover { transform: translateY(6px) rotate(-2deg); }
-.hanger:hover .tag { transform: rotate(-4deg); }
-.rail:hover .hanger:not(:hover) { filter: saturate(.7) opacity(.75); }
-.hanger.swing { animation: swing .9s var(--ease); }
-@keyframes swing { 20% { transform: rotate(7deg); } 45% { transform: rotate(-5deg); } 70% { transform: rotate(2deg); } }
+.hanger { position: relative; flex: 0 0 var(--gw); width: var(--gw); transform-origin: 50% 2px; transition: transform .6s var(--ease), filter .4s; display: flex; flex-direction: column; align-items: center; animation: drop 1s var(--ease) both; animation-delay: var(--d); scroll-snap-align: center; }
+@keyframes drop { from { transform: translateY(-24px) rotate(-3deg); opacity: 0; } }
+/* identical wire hook for every piece: loops over the rail, drops into the collar */
+.hanger .hook { position: relative; z-index: 2; width: 14px; height: 30px; margin-top: -6px; margin-bottom: -9px; color: #8f8d88; flex: 0 0 auto; overflow: visible; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)); }
+.hanger img { position: relative; z-index: 1; width: 100%; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.13)) drop-shadow(0 2px 2px rgba(0,0,0,.06)); }
+/* small paper price tag on a string, off the hook */
+.hanger .tag { position: absolute; z-index: 3; top: 22px; left: calc(50% + 6px); background: #fff; border-radius: 2px; padding: 3px 5px 3px 8px; font-size: 7.5px; line-height: 1.25; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.06); transform: rotate(var(--tilt, 6deg)); transform-origin: 0 50%; transition: transform .5s var(--ease); white-space: nowrap; }
+.hanger .tag::before { content: ''; position: absolute; left: 3px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
+.hanger .tag::after { content: ''; position: absolute; right: 100%; top: 50%; width: 7px; height: .5px; background: #b9b6b0; }
+.hanger .tag span { display: block; color: var(--muted); max-width: 62px; overflow: hidden; text-overflow: ellipsis; }
+.hanger .tag b { font-weight: 600; color: var(--ink); }
+.hanger:hover { transform: translateY(5px); }
+.hanger:hover .tag { transform: rotate(calc(var(--tilt, 6deg) * -1)); }
+.rail:hover .hanger:not(:hover) { filter: opacity(.72); }
+.hanger.swing { animation: swing 1s var(--ease); }
+@keyframes swing { 20% { transform: rotate(6deg); } 45% { transform: rotate(-4deg); } 70% { transform: rotate(1.5deg); } }
 .rail-caption { margin-top: 18px; display: grid; justify-items: center; gap: 14px; }
 .rail-name { font-size: 13px; font-weight: 500; min-height: 20px; }
 .pill-btn { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 10px 22px; font-size: 12.5px; transition: background .2s, color .2s; }

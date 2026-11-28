@@ -13,6 +13,386 @@
   },
   "products": [
     {
+      "id": "hoodie-sand",
+      "name": "Everyday Hoodie",
+      "price": 3200,
+      "category": "Hoodies",
+      "front": "images/rail/hoodie-sand.webp",
+      "back": "images/rail/hoodie-sand-back.webp",
+      "colors": [
+        {
+          "name": "Sand",
+          "hex": "#cdb89a",
+          "image": "images/rail/hoodie-sand.webp",
+          "back": "images/rail/hoodie-sand-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#24503a",
+          "image": "images/rail/hoodie-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1b1b1b",
+          "image": "images/rail/hoodie-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Heather",
+          "hex": "#a7a6a2",
+          "image": "images/rail/hoodie-grey.webp",
+          "back": "images/rail/hoodie-grey-back.webp"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#3d3f42",
+          "image": "images/rail/hoodie-charcoal.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.",
+      "onRail": true,
+      "inGrid": true
+    },
+    {
+      "id": "hoodie-forest",
+      "name": "Everyday Hoodie",
+      "price": 3200,
+      "category": "Hoodies",
+      "front": "images/rail/hoodie-forest.webp",
+      "back": "images/rail/hoodie-forest-back.webp",
+      "colors": [
+        {
+          "name": "Forest",
+          "hex": "#24503a",
+          "image": "images/rail/hoodie-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Sand",
+          "hex": "#cdb89a",
+          "image": "images/rail/hoodie-sand.webp",
+          "back": "images/rail/hoodie-sand-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1b1b1b",
+          "image": "images/rail/hoodie-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Heather",
+          "hex": "#a7a6a2",
+          "image": "images/rail/hoodie-grey.webp",
+          "back": "images/rail/hoodie-grey-back.webp"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#3d3f42",
+          "image": "images/rail/hoodie-charcoal.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "crew-black",
+      "name": "Crewneck Sweatshirt",
+      "price": 2650,
+      "category": "Sweatshirts",
+      "front": "images/rail/crew-black.webp",
+      "back": "",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1c1c1c",
+          "image": "images/rail/crew-black.webp"
+        },
+        {
+          "name": "Oat",
+          "hex": "#d6c8ae",
+          "image": "images/rail/crew-oat.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#25503b",
+          "image": "images/rail/crew-forest.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Loopback cotton crewneck in a relaxed, boxy fit with ribbed trims.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "shawl-blazer",
+      "name": "Shawl Blazer",
+      "price": 7900,
+      "category": "Tailoring",
+      "front": "images/rail/navy-blazer.webp",
+      "back": "",
+      "colors": [
+        {
+          "name": "Midnight",
+          "hex": "#16243b"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "desc": "Shawl-lapel single-breasted blazer with a soft shoulder.",
+      "onRail": true
+    },
+    {
+      "id": "hoodie-grey",
+      "name": "Everyday Hoodie",
+      "price": 3200,
+      "category": "Hoodies",
+      "front": "images/rail/hoodie-grey.webp",
+      "back": "images/rail/hoodie-grey-back.webp",
+      "colors": [
+        {
+          "name": "Heather",
+          "hex": "#a7a6a2",
+          "image": "images/rail/hoodie-grey.webp",
+          "back": "images/rail/hoodie-grey-back.webp"
+        },
+        {
+          "name": "Sand",
+          "hex": "#cdb89a",
+          "image": "images/rail/hoodie-sand.webp",
+          "back": "images/rail/hoodie-sand-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#24503a",
+          "image": "images/rail/hoodie-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1b1b1b",
+          "image": "images/rail/hoodie-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#3d3f42",
+          "image": "images/rail/hoodie-charcoal.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "crew-oat",
+      "name": "Crewneck Sweatshirt",
+      "price": 2650,
+      "category": "Sweatshirts",
+      "front": "images/rail/crew-oat.webp",
+      "back": "",
+      "colors": [
+        {
+          "name": "Oat",
+          "hex": "#d6c8ae",
+          "image": "images/rail/crew-oat.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1c1c1c",
+          "image": "images/rail/crew-black.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#25503b",
+          "image": "images/rail/crew-forest.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Loopback cotton crewneck in a relaxed, boxy fit with ribbed trims.",
+      "onRail": true,
+      "inGrid": true
+    },
+    {
+      "id": "varsity-forest",
+      "name": "Varsity Hoodie",
+      "price": 3600,
+      "category": "Hoodies",
+      "front": "images/rail/varsity-forest.webp",
+      "back": "images/rail/hoodie-forest-back.webp",
+      "colors": [
+        {
+          "name": "Forest",
+          "hex": "#1f4a35",
+          "image": "images/rail/varsity-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#191919",
+          "image": "images/rail/varsity-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1d2740",
+          "image": "images/rail/varsity-navy.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.",
+      "onRail": true,
+      "inGrid": true
+    },
+    {
+      "id": "hoodie-black",
+      "name": "Everyday Hoodie",
+      "price": 3200,
+      "category": "Hoodies",
+      "front": "images/rail/hoodie-black.webp",
+      "back": "images/rail/hoodie-black-back.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#1b1b1b",
+          "image": "images/rail/hoodie-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Sand",
+          "hex": "#cdb89a",
+          "image": "images/rail/hoodie-sand.webp",
+          "back": "images/rail/hoodie-sand-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#24503a",
+          "image": "images/rail/hoodie-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Heather",
+          "hex": "#a7a6a2",
+          "image": "images/rail/hoodie-grey.webp",
+          "back": "images/rail/hoodie-grey-back.webp"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#3d3f42",
+          "image": "images/rail/hoodie-charcoal.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "tailored-blazer",
+      "name": "Tailored Blazer",
+      "price": 7400,
+      "category": "Tailoring",
+      "front": "images/rail/black-blazer.webp",
+      "back": "",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#141414"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "desc": "Sharp, structured and fully lined.",
+      "onRail": true
+    },
+    {
+      "id": "varsity-navy",
+      "name": "Varsity Hoodie",
+      "price": 3600,
+      "category": "Hoodies",
+      "front": "images/rail/varsity-navy.webp",
+      "back": "images/rail/hoodie-charcoal-back.webp",
+      "colors": [
+        {
+          "name": "Navy",
+          "hex": "#1d2740",
+          "image": "images/rail/varsity-navy.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#1f4a35",
+          "image": "images/rail/varsity-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#191919",
+          "image": "images/rail/varsity-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.",
+      "onRail": false,
+      "inGrid": false
+    },
+    {
       "id": "washed-tee",
       "name": "Washed Tee",
       "price": 1450,
@@ -23,10 +403,6 @@
         {
           "name": "Sky",
           "hex": "#a9c3dc"
-        },
-        {
-          "name": "Bone",
-          "hex": "#e8e1d3"
         }
       ],
       "sizes": [
@@ -36,33 +412,7 @@
         "XL"
       ],
       "desc": "Garment-washed cotton jersey with a relaxed, boxy fit.",
-      "onRail": true
-    },
-    {
-      "id": "crewneck-sweat",
-      "name": "Crewneck Sweatshirt",
-      "price": 2650,
-      "category": "Sweatshirts",
-      "front": "images/products/g-black-sweat.png",
-      "back": "",
-      "colors": [
-        {
-          "name": "Black",
-          "hex": "#141414"
-        },
-        {
-          "name": "Forest",
-          "hex": "#1f4d36"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "desc": "420gsm brushed fleece. Dropped shoulders, ribbed trims.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "chunky-knit",
@@ -75,10 +425,6 @@
         {
           "name": "Oat",
           "hex": "#d8c3a0"
-        },
-        {
-          "name": "Ecru",
-          "hex": "#efe8da"
         }
       ],
       "sizes": [
@@ -88,58 +434,7 @@
         "XL"
       ],
       "desc": "Hand-feel rib knit in a cotton–wool blend.",
-      "onRail": true
-    },
-    {
-      "id": "shawl-blazer",
-      "name": "Shawl Blazer",
-      "price": 7900,
-      "category": "Tailoring",
-      "front": "images/products/g-navy-blazer.png",
-      "back": "",
-      "colors": [
-        {
-          "name": "Midnight",
-          "hex": "#16243b"
-        },
-        {
-          "name": "Black",
-          "hex": "#111111"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "desc": "Shawl-lapel single-breasted blazer with a soft shoulder.",
-      "onRail": true
-    },
-    {
-      "id": "heavy-sweat",
-      "name": "Heavyweight Sweatshirt",
-      "price": 2650,
-      "category": "Sweatshirts",
-      "front": "images/products/g-white-sweat.png",
-      "back": "",
-      "colors": [
-        {
-          "name": "White",
-          "hex": "#f4f4f2"
-        },
-        {
-          "name": "Grey",
-          "hex": "#9a9a98"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "desc": "Loopback cotton in an oversized silhouette.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "trucker-jacket",
@@ -161,28 +456,7 @@
         "XL"
       ],
       "desc": "Classic denim trucker with a sherpa-lined collar.",
-      "onRail": true
-    },
-    {
-      "id": "tailored-blazer",
-      "name": "Tailored Blazer",
-      "price": 7400,
-      "category": "Tailoring",
-      "front": "images/products/g-black-blazer.png",
-      "back": "",
-      "colors": [
-        {
-          "name": "Black",
-          "hex": "#141414"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "desc": "Sharp, structured and fully lined.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "fisherman-sweater",
@@ -195,10 +469,6 @@
         {
           "name": "Navy",
           "hex": "#1d2638"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#3b3b3b"
         }
       ],
       "sizes": [
@@ -208,7 +478,7 @@
         "XL"
       ],
       "desc": "Speckled marl knit with a clean crew neck.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "puffer-jacket",
@@ -221,10 +491,6 @@
         {
           "name": "Silver",
           "hex": "#cfd0d1"
-        },
-        {
-          "name": "Black",
-          "hex": "#141414"
         }
       ],
       "sizes": [
@@ -234,7 +500,7 @@
         "XL"
       ],
       "desc": "Boxy quilted puffer with a stand collar.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "linen-blazer",
@@ -247,10 +513,6 @@
         {
           "name": "Indigo",
           "hex": "#2f4a73"
-        },
-        {
-          "name": "Steel",
-          "hex": "#6f8fae"
         }
       ],
       "sizes": [
@@ -259,7 +521,7 @@
         "L"
       ],
       "desc": "Unstructured linen blazer with patch pockets.",
-      "onRail": true
+      "onRail": false
     },
     {
       "id": "draped-tee",
@@ -628,7 +890,7 @@
       "id": "story-1",
       "title": "New drop",
       "image": "images/stories/s1.jpg",
-      "productId": "crewneck-sweat"
+      "productId": "varsity-forest"
     },
     {
       "id": "story-2",
@@ -646,7 +908,7 @@
       "id": "story-4",
       "title": "Layer up",
       "image": "images/stories/s4.jpg",
-      "productId": "heavy-sweat"
+      "productId": "hoodie-grey"
     },
     {
       "id": "story-5",

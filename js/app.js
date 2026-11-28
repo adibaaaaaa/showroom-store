@@ -22,7 +22,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  const hangerSVG = `<svg class="hook" viewBox="0 0 24 34" aria-hidden="true"><path d="M8 9a5 5 0 1 1 6 4.9c-1.3.3-2 1.1-2 2.3V34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const hangerSVG = `<svg class="hook" viewBox="0 0 24 40" aria-hidden="true"><path d="M7.5 8.5a4.5 4.5 0 1 1 6 4.2c-1.1.4-1.5 1.1-1.5 2.1V40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
   /* =========================================================
      01 · HANG RAIL
@@ -31,7 +31,7 @@
   const rail = $('[data-rail]');
   const railName = $('[data-rail-name]');
   rail.innerHTML = railProducts.map((p, i) => `
-    <button class="hanger" data-id="${p.id}" style="--d:${(i % 5) * 0.12}s" aria-label="${esc(p.name)}">
+    <button class="hanger" data-id="${p.id}" style="--d:${i * 0.06}s;--tilt:${(i % 3 - 1) * 4 + 5}deg" aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}">
       ${hangerSVG}
       <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
       <img src="${esc(p.front)}" alt="${esc(p.name)}" loading="lazy" draggable="false">
@@ -65,9 +65,7 @@
     pm.index.textContent = `${String(list.indexOf(p) + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     pm.name.textContent = p.name;
     pm.price.textContent = money(p.price);
-    pm.front.src = p.front; pm.front.alt = p.name + ' — front';
-    pm.back.src = p.back || p.front; pm.back.alt = p.name + ' — back';
-    pm.back.classList.toggle('mirror', !p.back);
+    pm.front.alt = p.name + ' — front'; pm.back.alt = p.name + ' — back';
     pm.turn.classList.remove('turned');
     $$('button', pm.sides).forEach(b => b.classList.toggle('active', b.dataset.side === 'front'));
     pm.colors.innerHTML = p.colors.map(c => `<button class="swatch" title="${esc(c.name)}" data-color="${esc(c.name)}" style="--c:${esc(c.hex)}"></button>`).join('');
@@ -78,7 +76,13 @@
     modal.hidden = false; document.body.classList.add('lock');
     requestAnimationFrame(() => modal.classList.add('open'));
   }
+  function setImages(front, back) {
+    pm.front.src = front; pm.back.src = back || front;
+    pm.back.classList.toggle('mirror', !back);
+  }
   function syncOpts() {
+    const c = cur.p.colors.find(x => x.name === cur.color);
+    if (c && c.image) setImages(c.image, c.back); else setImages(cur.p.front, cur.p.back);
     $$('.swatch', pm.colors).forEach(b => b.classList.toggle('active', b.dataset.color === cur.color));
     $$('.size', pm.sizes).forEach(b => b.classList.toggle('active', b.dataset.size === cur.size));
     pm.colorName.textContent = cur.color;
@@ -274,11 +278,12 @@
      ========================================================= */
   const grid = $('[data-grid]');
   const filters = $('[data-filters]');
-  const cats = ['All', ...new Set(D.products.map(p => p.category).filter(Boolean))];
+  const gridProducts = D.products.filter(p => p.inGrid !== false); // colourway duplicates from the rail are hidden here
+  const cats = ['All', ...new Set(gridProducts.map(p => p.category).filter(Boolean))];
   let cat = 'All';
   filters.innerHTML = cats.map(c => `<button class="chip ${c === 'All' ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   function renderGrid() {
-    const list = D.products.filter(p => cat === 'All' || p.category === cat);
+    const list = gridProducts.filter(p => cat === 'All' || p.category === cat);
     grid.innerHTML = list.map(p => `
       <article class="card" data-id="${p.id}">
         <div class="card-img">

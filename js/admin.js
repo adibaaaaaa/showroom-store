@@ -160,6 +160,13 @@
       desc: form.desc.value.trim(), onRail: form.onRail.checked, front: imgs.front, back: imgs.back || ''
     };
     if (!data.colors.length) data.colors = [{ name: 'Default', hex: '#cccccc' }];
+    // keep per-colour photos (colourways) for colours that still exist
+    if (editing !== null) {
+      const old = D.products[editing].colors || [];
+      data.colors = data.colors.map(c => { const o = old.find(x => x.name.toLowerCase() === c.name.toLowerCase()); return o && o.image ? Object.assign({}, o, c) : c; });
+      // the first colour's photo is the one on the hanger — keep it in sync with the uploaded front/back
+      if (data.colors[0].image) { data.colors[0].image = data.front; data.colors[0].back = data.back || data.colors[0].back || ''; }
+    }
     if (editing === null) D.products.unshift(Object.assign({ id: Store.uid('p') }, data));
     else Object.assign(D.products[editing], data);
     renderProducts(); renderLooks(); renderStories(); closeEditor(); await save('Product saved');

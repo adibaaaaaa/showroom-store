@@ -6,17 +6,42 @@ const C = (n, h) => ({ name: n, hex: h });
 const P = (id, name, price, category, img, colors, sizes, desc, onRail = true) =>
   ({ id, name, price, category, front: `images/products/${img}.png`, back: '', colors, sizes, desc, onRail });
 const TOP = ['S', 'M', 'L', 'XL'], BOT = ['28', '30', '32', '34'];
+
+/* ---- Hang rail: one collection in several colourways, all shot the same way ---- */
+const R = (f) => `images/rail/${f}.webp`;
+const HOODIE = [['Sand', '#cdb89a', 'sand'], ['Forest', '#24503a', 'forest'], ['Black', '#1b1b1b', 'black'], ['Heather', '#a7a6a2', 'grey'], ['Charcoal', '#3d3f42', 'charcoal']]
+  .map(([name, hex, k]) => ({ name, hex, image: R(`hoodie-${k}`), back: R(`hoodie-${k}-back`) }));
+const VARSITY = [['Forest', '#1f4a35', 'forest'], ['Black', '#191919', 'black'], ['Navy', '#1d2740', 'navy']]
+  .map(([name, hex, k]) => ({ name, hex, image: R(`varsity-${k}`), back: R(`hoodie-${k === 'navy' ? 'charcoal' : k}-back`) }));
+const CREW = [['Oat', '#d6c8ae', 'oat'], ['Black', '#1c1c1c', 'black'], ['Forest', '#25503b', 'forest']]
+  .map(([name, hex, k]) => ({ name, hex, image: R(`crew-${k}`) }));
+// a rail item = a product shown in one of its colourways (first colour is the one on the hanger)
+const variant = (id, name, price, category, list, first, desc, inGrid) => {
+  const colors = [...list.filter(c => c.name === first), ...list.filter(c => c.name !== first)];
+  return { id, name, price, category, front: colors[0].image, back: colors[0].back || '', colors, sizes: TOP, desc, onRail: true, inGrid };
+};
+const HD = 'Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.';
+const VD = 'Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.';
+const CD = 'Loopback cotton crewneck in a relaxed, boxy fit with ribbed trims.';
+
 const products = [
-  P('washed-tee', 'Washed Tee', 1450, 'Tees', 'g-blue-tee', [C('Sky', '#a9c3dc'), C('Bone', '#e8e1d3')], TOP, 'Garment-washed cotton jersey with a relaxed, boxy fit.'),
-  P('crewneck-sweat', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', 'g-black-sweat', [C('Black', '#141414'), C('Forest', '#1f4d36')], TOP, '420gsm brushed fleece. Dropped shoulders, ribbed trims.'),
-  P('chunky-knit', 'Chunky Knit', 3900, 'Knitwear', 'g-cream-knit', [C('Oat', '#d8c3a0'), C('Ecru', '#efe8da')], TOP, 'Hand-feel rib knit in a cotton–wool blend.'),
-  P('shawl-blazer', 'Shawl Blazer', 7900, 'Tailoring', 'g-navy-blazer', [C('Midnight', '#16243b'), C('Black', '#111111')], ['S', 'M', 'L'], 'Shawl-lapel single-breasted blazer with a soft shoulder.'),
-  P('heavy-sweat', 'Heavyweight Sweatshirt', 2650, 'Sweatshirts', 'g-white-sweat', [C('White', '#f4f4f2'), C('Grey', '#9a9a98')], TOP, 'Loopback cotton in an oversized silhouette.'),
-  P('trucker-jacket', 'Trucker Jacket', 4800, 'Outerwear', 'g-denim', [C('Light wash', '#9db4cc')], TOP, 'Classic denim trucker with a sherpa-lined collar.'),
-  P('tailored-blazer', 'Tailored Blazer', 7400, 'Tailoring', 'g-black-blazer', [C('Black', '#141414')], ['S', 'M', 'L'], 'Sharp, structured and fully lined.'),
-  P('fisherman-sweater', 'Fisherman Sweater', 3600, 'Knitwear', 'g-navy-knit', [C('Navy', '#1d2638'), C('Charcoal', '#3b3b3b')], TOP, 'Speckled marl knit with a clean crew neck.'),
-  P('puffer-jacket', 'Puffer Jacket', 8900, 'Outerwear', 'g-puffer', [C('Silver', '#cfd0d1'), C('Black', '#141414')], TOP, 'Boxy quilted puffer with a stand collar.'),
-  P('linen-blazer', 'Linen Blazer', 6800, 'Tailoring', 'g-blue-blazers', [C('Indigo', '#2f4a73'), C('Steel', '#6f8fae')], ['S', 'M', 'L'], 'Unstructured linen blazer with patch pockets.'),
+  variant('hoodie-sand', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Sand', HD, true),
+  variant('hoodie-forest', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Forest', HD, false),
+  variant('crew-black', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Black', CD, false),
+  { id: 'shawl-blazer', name: 'Shawl Blazer', price: 7900, category: 'Tailoring', front: R('navy-blazer'), back: '', colors: [C('Midnight', '#16243b')], sizes: ['S', 'M', 'L'], desc: 'Shawl-lapel single-breasted blazer with a soft shoulder.', onRail: true },
+  variant('hoodie-grey', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Heather', HD, false),
+  variant('crew-oat', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Oat', CD, true),
+  variant('varsity-forest', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Forest', VD, true),
+  variant('hoodie-black', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Black', HD, false),
+  { id: 'tailored-blazer', name: 'Tailored Blazer', price: 7400, category: 'Tailoring', front: R('black-blazer'), back: '', colors: [C('Black', '#141414')], sizes: ['S', 'M', 'L'], desc: 'Sharp, structured and fully lined.', onRail: true },
+  Object.assign(variant('varsity-navy', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Navy', VD, false), { onRail: false }),
+  /* ---- more of the shop (not on the rail) ---- */
+  P('washed-tee', 'Washed Tee', 1450, 'Tees', 'g-blue-tee', [C('Sky', '#a9c3dc')], TOP, 'Garment-washed cotton jersey with a relaxed, boxy fit.', false),
+  P('chunky-knit', 'Chunky Knit', 3900, 'Knitwear', 'g-cream-knit', [C('Oat', '#d8c3a0')], TOP, 'Hand-feel rib knit in a cotton–wool blend.', false),
+  P('trucker-jacket', 'Trucker Jacket', 4800, 'Outerwear', 'g-denim', [C('Light wash', '#9db4cc')], TOP, 'Classic denim trucker with a sherpa-lined collar.', false),
+  P('fisherman-sweater', 'Fisherman Sweater', 3600, 'Knitwear', 'g-navy-knit', [C('Navy', '#1d2638')], TOP, 'Speckled marl knit with a clean crew neck.', false),
+  P('puffer-jacket', 'Puffer Jacket', 8900, 'Outerwear', 'g-puffer', [C('Silver', '#cfd0d1')], TOP, 'Boxy quilted puffer with a stand collar.', false),
+  P('linen-blazer', 'Linen Blazer', 6800, 'Tailoring', 'g-blue-blazers', [C('Indigo', '#2f4a73')], ['S', 'M', 'L'], 'Unstructured linen blazer with patch pockets.', false),
   // pieces worn on the runway
   P('draped-tee', 'Draped Oversized Tee', 2400, 'Tees', 'm-6-top', [C('Ash', '#7d786f'), C('Black', '#141414')], TOP, 'Slouchy drop-shoulder tee.', false),
   P('flare-jeans', 'Flare Jeans', 3800, 'Denim', 'm-6-jeans', [C('Mid wash', '#5b7290')], BOT, 'High-rise flare in rigid denim.', false),
@@ -40,8 +65,8 @@ const looks = [
   L('look-6', 'Mint Days', 'm-4', [['mint-tee', 50, 27], ['sky-joggers', 50, 66]]),
 ];
 const stories = [
-  ['New drop', 's1', 'crewneck-sweat'], ['Tailored', 's2', 'tailored-blazer'], ['Knit season', 's3', 'chunky-knit'],
-  ['Layer up', 's4', 'heavy-sweat'], ['Wide leg', 's5', 'cargo-jeans'], ['Street', 's6', 'graphic-tee'],
+  ['New drop', 's1', 'varsity-forest'], ['Tailored', 's2', 'tailored-blazer'], ['Knit season', 's3', 'chunky-knit'],
+  ['Layer up', 's4', 'hoodie-grey'], ['Wide leg', 's5', 'cargo-jeans'], ['Street', 's6', 'graphic-tee'],
 ].map(([title, img, productId], i) => ({ id: 'story-' + (i + 1), title, image: `images/stories/${img}.jpg`, productId }));
 const store = {
   settings: {
