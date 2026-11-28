@@ -45,7 +45,7 @@
 .editor-head button { font-size: 26px; line-height: 1; }
 .editor-foot { border-top: 1px solid var(--line); }
 .editor-body { padding: 20px 24px; overflow-y: auto; }
-.img-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.img-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .img-slot { aspect-ratio: 4/5; max-height: 260px; border: 1.5px dashed #cfccc6; border-radius: 10px; display: grid; place-items: center; text-align: center; cursor: pointer; background: #fff; position: relative; overflow: hidden; font-size: 13px; color: var(--ink-2); transition: border-color .2s; }
 .img-slot:hover { border-color: var(--ink); }
 .img-slot small { color: var(--muted); font-size: 11px; }

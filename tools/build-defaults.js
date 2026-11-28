@@ -10,15 +10,15 @@ const TOP = ['S', 'M', 'L', 'XL'], BOT = ['28', '30', '32', '34'];
 /* ---- Hang rail: one collection in several colourways, all shot the same way ---- */
 const R = (f) => `images/rail/${f}.webp`;
 const HOODIE = [['Sand', '#cdb89a', 'sand'], ['Forest', '#24503a', 'forest'], ['Black', '#1b1b1b', 'black'], ['Heather', '#a7a6a2', 'grey'], ['Charcoal', '#3d3f42', 'charcoal']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`hoodie-${k}`), back: R(`hoodie-${k}-back`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`hoodie-${k}`), back: R(`hoodie-${k}-back`), side: R(`hoodie-${k}-side`) }));
 const VARSITY = [['Forest', '#1f4a35', 'forest'], ['Black', '#191919', 'black'], ['Navy', '#1d2740', 'navy']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`varsity-${k}`), back: R(`hoodie-${k === 'navy' ? 'charcoal' : k}-back`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`varsity-${k}`), back: R(`hoodie-${k === 'navy' ? 'charcoal' : k}-back`), side: R(`varsity-${k}-side`) }));
 const CREW = [['Oat', '#d6c8ae', 'oat'], ['Black', '#1c1c1c', 'black'], ['Forest', '#25503b', 'forest']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`crew-${k}`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`crew-${k}`), side: R(`crew-${k}-side`) }));
 // a rail item = a product shown in one of its colourways (first colour is the one on the hanger)
 const variant = (id, name, price, category, list, first, desc, inGrid) => {
   const colors = [...list.filter(c => c.name === first), ...list.filter(c => c.name !== first)];
-  return { id, name, price, category, front: colors[0].image, back: colors[0].back || '', colors, sizes: TOP, desc, onRail: true, inGrid };
+  return { id, name, price, category, front: colors[0].image, back: colors[0].back || '', side: colors[0].side || '', colors, sizes: TOP, desc, onRail: true, inGrid };
 };
 const HD = 'Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.';
 const VD = 'Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.';
@@ -28,12 +28,12 @@ const products = [
   variant('hoodie-sand', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Sand', HD, true),
   variant('hoodie-forest', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Forest', HD, false),
   variant('crew-black', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Black', CD, false),
-  { id: 'shawl-blazer', name: 'Shawl Blazer', price: 7900, category: 'Tailoring', front: R('navy-blazer'), back: '', colors: [C('Midnight', '#16243b')], sizes: ['S', 'M', 'L'], desc: 'Shawl-lapel single-breasted blazer with a soft shoulder.', onRail: true },
+  { id: 'shawl-blazer', name: 'Shawl Blazer', price: 7900, category: 'Tailoring', front: R('navy-blazer'), back: '', colors: [C('Midnight', '#16243b')], sizes: ['S', 'M', 'L'], desc: 'Shawl-lapel single-breasted blazer with a soft shoulder.', onRail: false },
   variant('hoodie-grey', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Heather', HD, false),
   variant('crew-oat', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Oat', CD, true),
   variant('varsity-forest', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Forest', VD, true),
   variant('hoodie-black', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Black', HD, false),
-  { id: 'tailored-blazer', name: 'Tailored Blazer', price: 7400, category: 'Tailoring', front: R('black-blazer'), back: '', colors: [C('Black', '#141414')], sizes: ['S', 'M', 'L'], desc: 'Sharp, structured and fully lined.', onRail: true },
+  { id: 'tailored-blazer', name: 'Tailored Blazer', price: 7400, category: 'Tailoring', front: R('black-blazer'), back: '', colors: [C('Black', '#141414')], sizes: ['S', 'M', 'L'], desc: 'Sharp, structured and fully lined.', onRail: false },
   variant('hoodie-charcoal', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Charcoal', HD, false),
   variant('varsity-navy', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Navy', VD, false),
   variant('crew-forest', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Forest', CD, false),

@@ -126,12 +126,12 @@
   let editing = null, imgs = {};
   function openEditor(i) {
     editing = i;
-    const p = i === null ? { name: '', price: '', category: '', sizes: ['S', 'M', 'L', 'XL'], colors: [{ name: 'Black', hex: '#141414' }], desc: '', onRail: true, front: '', back: '' } : D.products[i];
+    const p = i === null ? { name: '', price: '', category: '', sizes: ['S', 'M', 'L', 'XL'], colors: [{ name: 'Black', hex: '#141414' }], desc: '', onRail: true, front: '', back: '', side: '' } : D.products[i];
     $('[data-editor-title]').textContent = i === null ? 'Add product' : 'Edit product';
     form.name.value = p.name; form.price.value = p.price; form.category.value = p.category || '';
     form.sizes.value = p.sizes.join(', '); form.colors.value = p.colors.map(c => `${c.name} ${c.hex}`).join('\n');
     form.desc.value = p.desc || ''; form.onRail.checked = p.onRail !== false;
-    imgs = { front: p.front, back: p.back };
+    imgs = { front: p.front, back: p.back, side: p.side || '' };
     $$('.img-slot', form).forEach(s => { const v = imgs[s.dataset.slot]; const im = $('img', s); im.src = v || ''; s.classList.toggle('has', !!v); });
     $('[data-delete-product]').hidden = i === null;
     editor.hidden = false; requestAnimationFrame(() => editor.classList.add('open'));
@@ -157,7 +157,7 @@
     const data = {
       name: form.name.value.trim(), price: Number(form.price.value) || 0, category: form.category.value.trim(),
       sizes: form.sizes.value.split(',').map(s => s.trim()).filter(Boolean), colors: parseColors(form.colors.value),
-      desc: form.desc.value.trim(), onRail: form.onRail.checked, front: imgs.front, back: imgs.back || ''
+      desc: form.desc.value.trim(), onRail: form.onRail.checked, front: imgs.front, back: imgs.back || '', side: imgs.side || ''
     };
     if (!data.colors.length) data.colors = [{ name: 'Default', hex: '#cccccc' }];
     // keep per-colour photos (colourways) for colours that still exist
@@ -165,7 +165,7 @@
       const old = D.products[editing].colors || [];
       data.colors = data.colors.map(c => { const o = old.find(x => x.name.toLowerCase() === c.name.toLowerCase()); return o && o.image ? Object.assign({}, o, c) : c; });
       // the first colour's photo is the one on the hanger — keep it in sync with the uploaded front/back
-      if (data.colors[0].image) { data.colors[0].image = data.front; data.colors[0].back = data.back || data.colors[0].back || ''; }
+      if (data.colors[0].image) { data.colors[0].image = data.front; data.colors[0].back = data.back || data.colors[0].back || ''; data.colors[0].side = data.side || data.colors[0].side || ''; }
     }
     if (editing === null) D.products.unshift(Object.assign({ id: Store.uid('p') }, data));
     else Object.assign(D.products[editing], data);

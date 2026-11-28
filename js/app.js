@@ -40,10 +40,15 @@
          aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}, ${money(p.price)}">
       <div class="sway">
         ${hangerSVG}
-        <div class="garment" style="--fabric:${esc((p.colors[0] || {}).hex || '#777')};--mask:url('${esc(p.front)}')">
+        ${p.side ? `
+        <div class="garment photo">
+          <img class="side-img" src="${esc(p.side)}" alt="" draggable="false">
+          <img class="face-img" src="${esc(p.front)}" alt="" draggable="false" loading="lazy">
+        </div>` : `
+        <div class="garment stack" style="--fabric:${esc((p.colors[0] || {}).hex || '#777')};--mask:url('${esc(p.front)}')">
           <img class="layer face" src="${esc(p.front)}" alt="" draggable="false">
           ${Array.from({ length: LAYERS }, (_, k) => `<span class="layer fill" style="--k:${k + 1}" aria-hidden="true"></span>`).join('')}
-        </div>
+        </div>`}
         <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
       </div>
     </div>`).join('');

@@ -41,9 +41,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .eyebrow-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 30px; }
 .eyebrow-sep { width: 1px; height: 12px; background: var(--rail); }
 /* one thin brushed-steel rail across the full width */
-.rail-wrap { position: relative; --gw: clamp(150px, 14vw, 220px); --slot: calc(var(--gw) * .34); --depth: 1.25px; }
+.rail-wrap { position: relative; --gw: clamp(150px, 14vw, 220px); --slot: calc(var(--gw) * .5); --sw: calc(var(--gw) * .46); --depth: 1.25px; }
 .rail-bar { position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 60; background: linear-gradient(#f3f3f1 0%, #cfcfcb 45%, #a9a8a4 60%, #dcdbd8 100%); box-shadow: 0 3px 6px -2px rgba(0,0,0,.18); pointer-events: none; }
-.rail { position: relative; display: flex; justify-content: safe center; align-items: flex-start; padding: 0 clamp(16px, 4vw, 60px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; height: calc(var(--gw) * 1.95); }
+.rail { position: relative; display: flex; justify-content: safe center; align-items: flex-start; padding: 0 clamp(16px, 4vw, 60px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; height: calc(var(--gw) * 1.72); }
 .rail::-webkit-scrollbar { display: none; }
 
 /* each garment's slot on the rail is narrow while it hangs side-on, and opens up when it turns to face you */
@@ -62,10 +62,23 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 /* identical wire hook: loops over the rail, drops into the collar */
 .hanger .hook { position: absolute; z-index: 5; top: -6px; left: -7px; width: 14px; height: 30px; color: #8f8d88; overflow: visible; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)); }
 
-/* garment = stacked layers (fabric thickness). Rests side-on, turns to face you. */
-.garment { position: absolute; top: 18px; left: calc(var(--gw) / -2); width: var(--gw); transform-style: preserve-3d; transform-origin: 50% 0;
-  transform: rotateY(-74deg); transition: transform 1s cubic-bezier(.25, .9, .3, 1.12); }
-.hanger.front .garment { transform: rotateY(0deg) translateZ(40px); transition-duration: .85s; }
+/* ---- photo garments: a real side-profile shot at rest, the front shot when it turns ---- */
+.garment { position: absolute; top: 16px; left: 0; transform-style: preserve-3d; }
+.garment.photo img { position: absolute; top: 0; left: 0; height: auto; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; transform-origin: 50% 0; backface-visibility: hidden; }
+/* hanging side-on: hook enters at the collar (between hood and neckline) */
+.side-img { width: var(--sw); transform: translateX(-58%) rotateY(0deg); filter: drop-shadow(0 12px 12px rgba(0,0,0,.14)) brightness(.97);
+  transition: transform .38s cubic-bezier(.3, .1, .3, 1) .32s, opacity .12s .4s; }
+.face-img { width: var(--gw); opacity: 0; transform: translateX(-50%) rotateY(-90deg); filter: drop-shadow(0 18px 18px rgba(0,0,0,.16));
+  transition: transform .32s cubic-bezier(.6, 0, .9, .4), opacity .1s .22s; }
+/* turning to face you: the side swings away, the front swings in (with a little overshoot) */
+.hanger.front .side-img { opacity: 0; transform: translateX(-58%) rotateY(90deg); transition: transform .3s cubic-bezier(.6, 0, .9, .4), opacity .1s .2s; }
+.hanger.front .face-img { opacity: 1; transform: translateX(-50%) rotateY(0deg) translateZ(24px); transition: transform .62s cubic-bezier(.2, .9, .3, 1.15) .28s, opacity .08s .28s; }
+.rail.has-front .hanger:not(.front) .side-img { filter: drop-shadow(0 12px 12px rgba(0,0,0,.12)) brightness(.86); }
+
+/* ---- fallback for products without a side photo: front photo turned edge-on with depth ---- */
+.garment.stack { top: 18px; left: calc(var(--gw) / -2); width: var(--gw); transform-origin: 50% 0;
+  transform: rotateY(-62deg); transition: transform 1s cubic-bezier(.25, .9, .3, 1.12); }
+.hanger.front .garment.stack { transform: rotateY(0deg) translateZ(40px); transition-duration: .85s; }
 .layer { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 /* the photo is the front face */
 .layer.face { position: relative; display: block; width: 100%; height: auto; transform: translateZ(0); filter: brightness(.88); transition: filter .8s; }
@@ -76,12 +89,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   transform: translateZ(calc(var(--k) * var(--depth) * -1)); filter: brightness(calc(.78 - var(--k) * .012)); }
 
 /* small paper price tag on a string, off the hook — shows when the piece faces you */
-.hanger .tag { position: absolute; z-index: 6; top: 26px; left: 8px; background: #fff; border-radius: 2px; padding: 3px 6px 3px 9px; font-size: 8px; line-height: 1.25; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.06); transform: rotate(var(--tilt, 6deg)) scale(.85); transform-origin: 0 50%; opacity: 0; transition: opacity .35s, transform .6s var(--ease); white-space: nowrap; pointer-events: none; }
+.hanger .tag { position: absolute; z-index: 6; top: 22px; left: 6px; background: #fff; border-radius: 2px; padding: 3px 6px 3px 9px; font-size: 8px; line-height: 1.25; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.06); transform: translateZ(60px) rotate(var(--tilt, 6deg)) scale(.82); transform-origin: 0 50%; opacity: 1; transition: opacity .35s, transform .6s var(--ease); white-space: nowrap; pointer-events: none; }
 .hanger .tag::before { content: ''; position: absolute; left: 3px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
 .hanger .tag::after { content: ''; position: absolute; right: 100%; top: 50%; width: 9px; height: .5px; background: #b9b6b0; }
 .hanger .tag span { display: block; color: var(--muted); }
 .hanger .tag b { font-weight: 600; color: var(--ink); }
-.hanger.front .tag { opacity: 1; transform: translateZ(70px) rotate(calc(var(--tilt, 6deg) * -.6)) scale(1); transition-delay: .25s, 0s; }
+.hanger.front .tag { transform: translateZ(70px) rotate(calc(var(--tilt, 6deg) * -.6)) scale(1.08); }
 .rail.has-front .hanger:not(.front) .layer.face { filter: brightness(.8); }
 .hanger:focus-visible .hook { color: var(--accent); }
 .rail-caption { margin-top: 18px; display: grid; justify-items: center; gap: 14px; }
