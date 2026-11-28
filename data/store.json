@@ -356,6 +356,55 @@
       "onRail": true
     },
     {
+      "id": "hoodie-charcoal",
+      "name": "Everyday Hoodie",
+      "price": 3200,
+      "category": "Hoodies",
+      "front": "images/rail/hoodie-charcoal.webp",
+      "back": "images/rail/hoodie-charcoal-back.webp",
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#3d3f42",
+          "image": "images/rail/hoodie-charcoal.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        },
+        {
+          "name": "Sand",
+          "hex": "#cdb89a",
+          "image": "images/rail/hoodie-sand.webp",
+          "back": "images/rail/hoodie-sand-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#24503a",
+          "image": "images/rail/hoodie-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1b1b1b",
+          "image": "images/rail/hoodie-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Heather",
+          "hex": "#a7a6a2",
+          "image": "images/rail/hoodie-grey.webp",
+          "back": "images/rail/hoodie-grey-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Heavyweight 420gsm brushed fleece, dropped shoulders, double-layer hood.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
       "id": "varsity-navy",
       "name": "Varsity Hoodie",
       "price": 3600,
@@ -389,7 +438,78 @@
         "XL"
       ],
       "desc": "Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.",
-      "onRail": false,
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "crew-forest",
+      "name": "Crewneck Sweatshirt",
+      "price": 2650,
+      "category": "Sweatshirts",
+      "front": "images/rail/crew-forest.webp",
+      "back": "",
+      "colors": [
+        {
+          "name": "Forest",
+          "hex": "#25503b",
+          "image": "images/rail/crew-forest.webp"
+        },
+        {
+          "name": "Oat",
+          "hex": "#d6c8ae",
+          "image": "images/rail/crew-oat.webp"
+        },
+        {
+          "name": "Black",
+          "hex": "#1c1c1c",
+          "image": "images/rail/crew-black.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Loopback cotton crewneck in a relaxed, boxy fit with ribbed trims.",
+      "onRail": true,
+      "inGrid": false
+    },
+    {
+      "id": "varsity-black",
+      "name": "Varsity Hoodie",
+      "price": 3600,
+      "category": "Hoodies",
+      "front": "images/rail/varsity-black.webp",
+      "back": "images/rail/hoodie-black-back.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#191919",
+          "image": "images/rail/varsity-black.webp",
+          "back": "images/rail/hoodie-black-back.webp"
+        },
+        {
+          "name": "Forest",
+          "hex": "#1f4a35",
+          "image": "images/rail/varsity-forest.webp",
+          "back": "images/rail/hoodie-forest-back.webp"
+        },
+        {
+          "name": "Navy",
+          "hex": "#1d2740",
+          "image": "images/rail/varsity-navy.webp",
+          "back": "images/rail/hoodie-charcoal-back.webp"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "desc": "Our heavyweight hoodie with a flocked varsity print and kangaroo pocket.",
+      "onRail": true,
       "inGrid": false
     },
     {

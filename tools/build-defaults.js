@@ -34,7 +34,10 @@ const products = [
   variant('varsity-forest', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Forest', VD, true),
   variant('hoodie-black', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Black', HD, false),
   { id: 'tailored-blazer', name: 'Tailored Blazer', price: 7400, category: 'Tailoring', front: R('black-blazer'), back: '', colors: [C('Black', '#141414')], sizes: ['S', 'M', 'L'], desc: 'Sharp, structured and fully lined.', onRail: true },
-  Object.assign(variant('varsity-navy', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Navy', VD, false), { onRail: false }),
+  variant('hoodie-charcoal', 'Everyday Hoodie', 3200, 'Hoodies', HOODIE, 'Charcoal', HD, false),
+  variant('varsity-navy', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Navy', VD, false),
+  variant('crew-forest', 'Crewneck Sweatshirt', 2650, 'Sweatshirts', CREW, 'Forest', CD, false),
+  variant('varsity-black', 'Varsity Hoodie', 3600, 'Hoodies', VARSITY, 'Black', VD, false),
   /* ---- more of the shop (not on the rail) ---- */
   P('washed-tee', 'Washed Tee', 1450, 'Tees', 'g-blue-tee', [C('Sky', '#a9c3dc')], TOP, 'Garment-washed cotton jersey with a relaxed, boxy fit.', false),
   P('chunky-knit', 'Chunky Knit', 3900, 'Knitwear', 'g-cream-knit', [C('Oat', '#d8c3a0')], TOP, 'Hand-feel rib knit in a cotton–wool blend.', false),

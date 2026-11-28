@@ -30,22 +30,54 @@
   const railProducts = D.products.filter(p => p.onRail !== false);
   const rail = $('[data-rail]');
   const railName = $('[data-rail-name]');
+  /* Garments hang side-on like a real rack. Each one is a stack of image layers in 3D,
+     which gives the fabric thickness when it is seen edge-on. Touch/hover turns it to face you. */
+  const LAYERS = 18;
+  const N = railProducts.length;
   rail.innerHTML = railProducts.map((p, i) => `
-    <button class="hanger" data-id="${p.id}" style="--d:${i * 0.06}s;--tilt:${(i % 3 - 1) * 4 + 5}deg" aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}">
-      ${hangerSVG}
-      <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
-      <img src="${esc(p.front)}" alt="${esc(p.name)}" loading="lazy" draggable="false">
-    </button>`).join('');
-  rail.addEventListener('mouseover', e => {
-    const h = e.target.closest('.hanger'); if (!h) return;
-    const p = Store.product(h.dataset.id); railName.textContent = p.name;
-  });
+    <div class="hanger" role="button" tabindex="0" data-id="${p.id}"
+         style="--i:${i};--z:${N - i};--d:${(i * 0.07).toFixed(2)}s;--sway:${(5.5 + (i * 7 % 5) * 0.6).toFixed(1)}s;--sd:${(-(i * 1.3) % 6).toFixed(1)}s;--tilt:${(i % 3 - 1) * 4 + 6}deg"
+         aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}, ${money(p.price)}">
+      <div class="sway">
+        ${hangerSVG}
+        <div class="garment" style="--fabric:${esc((p.colors[0] || {}).hex || '#777')};--mask:url('${esc(p.front)}')">
+          <img class="layer face" src="${esc(p.front)}" alt="" draggable="false">
+          ${Array.from({ length: LAYERS }, (_, k) => `<span class="layer fill" style="--k:${k + 1}" aria-hidden="true"></span>`).join('')}
+        </div>
+        <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
+      </div>
+    </div>`).join('');
+
+  let fronted = null;
+  function bringForward(h) {
+    if (fronted === h) return;
+    if (fronted) fronted.classList.remove('front');
+    fronted = h;
+    if (!h) { rail.classList.remove('has-front'); return; }
+    rail.classList.add('has-front');
+    h.classList.add('front');
+    // little swing as it turns, like a real hanger
+    h.classList.remove('swing'); void h.offsetWidth; h.classList.add('swing');
+    railName.textContent = Store.product(h.dataset.id).name;
+  }
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (canHover) {
+    rail.addEventListener('pointerover', e => { const h = e.target.closest('.hanger'); if (h) bringForward(h); });
+    rail.addEventListener('pointerleave', () => bringForward(null));
+  }
   rail.addEventListener('click', e => {
     const h = e.target.closest('.hanger'); if (!h) return;
-    h.classList.remove('swing'); void h.offsetWidth; h.classList.add('swing');
-    setTimeout(() => openProduct(h.dataset.id), 180);
+    // touch: first tap turns it to face you, second tap opens it
+    if (h !== fronted) { bringForward(h); return; }
+    openProduct(h.dataset.id);
   });
-  if (railProducts[0]) railName.textContent = railProducts[Math.floor(railProducts.length / 2)].name;
+  rail.addEventListener('keydown', e => {
+    const h = e.target.closest('.hanger'); if (!h) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProduct(h.dataset.id); }
+  });
+  rail.addEventListener('focusin', e => { const h = e.target.closest('.hanger'); if (h) bringForward(h); });
+  document.addEventListener('click', e => { if (!canHover && fronted && !e.target.closest('.rail')) bringForward(null); });
+  railName.textContent = canHover ? 'Hover a piece to turn it' : 'Tap a piece to turn it';
 
   /* =========================================================
      PRODUCT MODAL — click a piece, turn it, pick a size
