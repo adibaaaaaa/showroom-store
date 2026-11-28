@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison — New Collection</title>
+<meta name="description" content="Premium streetwear. Pick a piece off the rail, watch the runway, complete the look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="brand" data-brand>Maison</a>
+  <nav class="nav">
+    <a href="#rail">Collection</a>
+    <a href="#runway">Runway</a>
+    <a href="#stories">Stories</a>
+    <a href="#shop">Shop</a>
+    <button class="nav-cart" data-open-cart>Cart <span class="cart-count" data-cart-count>0</span></button>
+  </nav>
+</header>
+
+<!-- 01 · HANG RAIL -->
+<section class="rail-section" id="rail">
+  <div class="eyebrow-row">
+    <span class="eyebrow strong" data-setting="heroEyebrow">New Collection</span>
+    <span class="eyebrow-sep"></span>
+    <span class="eyebrow" data-setting="heroSub">Premium Streetwear</span>
+  </div>
+  <div class="rail-wrap">
+    <div class="rail-bar"></div>
+    <div class="rail" data-rail></div>
+  </div>
+  <div class="rail-caption">
+    <div class="rail-name" data-rail-name>&nbsp;</div>
+    <a href="#shop" class="pill-btn">Shop the Collection</a>
+  </div>
+</section>
+
+<!-- 02 · RUNWAY + 03 · COMPLETE THE LOOK -->
+<section class="runway-section" id="runway">
+  <div class="runway-stage">
+    <div class="runway-head">
+      <span class="eyebrow"><span class="dash"></span><span data-setting="runwayLabel">The Runway — Collection 04</span></span>
+      <h2 class="runway-title" data-setting="runwayTitle">Fall '26 Women</h2>
+    </div>
+    <div class="runway-floor" data-runway></div>
+    <div class="runway-controls">
+      <button class="arrow" data-look-prev aria-label="Previous look">&larr;</button>
+      <div class="look-tabs" data-look-tabs></div>
+      <button class="arrow" data-look-next aria-label="Next look">&rarr;</button>
+    </div>
+  </div>
+  <aside class="look-panel">
+    <div class="look-panel-head">
+      <h3>In this <em>look</em></h3>
+      <span class="eyebrow" data-look-count></span>
+    </div>
+    <div class="look-items" data-look-items></div>
+    <div class="bundle">
+      <div class="bundle-text">
+        <strong>Complete the look</strong>
+        <span data-bundle-note></span>
+      </div>
+      <div class="bundle-price"><s data-bundle-old></s> <b data-bundle-new></b></div>
+      <button class="btn-dark wide" data-add-look>Add full look to bag <span>&rarr;</span></button>
+    </div>
+  </aside>
+</section>
+
+<!-- SHOP STORIES -->
+<section class="stories-section" id="stories">
+  <div class="section-head">
+    <span class="eyebrow">Shop Stories</span>
+    <h2>Seen on <em>us</em></h2>
+  </div>
+  <div class="stories" data-stories></div>
+</section>
+
+<!-- SHOP GRID -->
+<section class="shop-section" id="shop">
+  <div class="section-head row">
+    <div>
+      <span class="eyebrow">All pieces</span>
+      <h2>The <em>shop</em></h2>
+    </div>
+    <div class="filters" data-filters></div>
+  </div>
+  <div class="grid" data-grid></div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-brand" data-brand>Maison</div>
+  <p data-setting="footerNote">Made in small batches. Shipped with care.</p>
+  <div class="footer-links">
+    <a href="#rail">Collection</a><a href="#runway">Runway</a><a href="#shop">Shop</a><a href="admin.html">Store admin</a>
+  </div>
+  <small>&copy; <span data-year></span> <span data-brand>Maison</span></small>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" data-modal hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close-modal>Close &times;</button>
+    <div class="pm-media">
+      <div class="pm-turn" data-pm-turn>
+        <img class="pm-front" data-pm-front alt="">
+        <img class="pm-back" data-pm-back alt="">
+      </div>
+    </div>
+    <div class="pm-info">
+      <span class="eyebrow" data-pm-index></span>
+      <h2 data-pm-name></h2>
+      <div class="pm-price" data-pm-price></div>
+      <div class="tabs" data-pm-sides>
+        <button class="active" data-side="front">Front</button>
+        <button data-side="back">Back</button>
+      </div>
+      <div class="opt-label">Color: <span data-pm-color-name></span></div>
+      <div class="swatches" data-pm-colors></div>
+      <div class="opt-label">Size</div>
+      <div class="sizes" data-pm-sizes></div>
+      <button class="btn-dark wide" data-pm-add>Add to cart</button>
+      <a href="#" class="view-cart" data-open-cart hidden>View cart &rarr;</a>
+      <p class="pm-desc" data-pm-desc></p>
+      <div class="pm-foot"><span data-pm-cat></span><a href="#shop" data-close-modal class="accent-link">View in the shop</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY VIEWER -->
+<div class="story-viewer" data-story-viewer hidden>
+  <div class="story-bars" data-story-bars></div>
+  <button class="story-close" data-story-close>&times;</button>
+  <img data-story-img alt="">
+  <div class="story-tap left" data-story-prev></div>
+  <div class="story-tap right" data-story-next></div>
+  <div class="story-product" data-story-product></div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer" data-drawer hidden>
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head"><h3>Your <em>bag</em></h3><button data-close-cart>&times;</button></div>
+    <div class="drawer-items" data-cart-items></div>
+    <div class="drawer-foot">
+      <div class="line" data-bundle-line hidden><span>Bundle discount</span><span data-cart-discount></span></div>
+      <div class="line total"><span>Subtotal</span><span data-cart-total></span></div>
+      <button class="btn-dark wide" data-checkout>Checkout</button>
+      <small class="muted">Bundle discount is applied automatically when a full look is in the bag.</small>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" data-toast></div>
+
+<script src="js/defaults.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

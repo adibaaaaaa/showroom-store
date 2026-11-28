@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Admin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+<header class="site-header">
+  <a href="index.html" class="brand"><span data-brand>Maison</span> <span class="admin-badge">Admin</span></a>
+  <nav class="nav">
+    <span class="save-state" data-save-state></span>
+    <a href="index.html" target="_blank">View store &nearr;</a>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <div class="admin-intro">
+    <h1>Your <em>store</em></h1>
+    <p>Add your clothing, build runway looks and stories. Changes save in this browser instantly and show on the store right away (refresh it).
+      To publish them for <strong>every visitor</strong>, click <b>Export store.json</b> and replace <code>data/store.json</code> on your website.</p>
+    <div class="admin-actions">
+      <button class="btn-dark" data-export>Export store.json</button>
+      <label class="btn-line">Import store.json<input type="file" accept="application/json" data-import hidden></label>
+      <button class="btn-line danger" data-reset>Discard local changes</button>
+    </div>
+  </div>
+
+  <div class="admin-tabs" role="tablist">
+    <button class="active" data-tab="products">Products</button>
+    <button data-tab="looks">Runway looks</button>
+    <button data-tab="stories">Stories</button>
+    <button data-tab="settings">Settings</button>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="tab-pane" data-pane="products">
+    <div class="pane-head"><h2>Products <span class="count" data-product-count></span></h2><button class="btn-dark" data-new-product>+ Add product</button></div>
+    <p class="hint">Tip: photos on a plain white/light background look best on the hang rail. Tick “Remove background” when uploading and it’s cut out automatically. Drag rows to reorder the rail.</p>
+    <div class="plist" data-plist></div>
+  </section>
+
+  <!-- LOOKS -->
+  <section class="tab-pane" data-pane="looks" hidden>
+    <div class="pane-head"><h2>Runway looks</h2><button class="btn-dark" data-new-look>+ Add look</button></div>
+    <p class="hint">Upload a full-length photo of a model (plain background works best). Add the pieces they wear, then click a piece’s pin button and click on the photo to place its hotspot.</p>
+    <div class="looks-admin" data-looks></div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="tab-pane" data-pane="stories" hidden>
+    <div class="pane-head"><h2>Shop stories</h2><button class="btn-dark" data-new-story>+ Add story</button></div>
+    <p class="hint">Vertical photos (9:16) work best. Each story can link to one product.</p>
+    <div class="stories-admin" data-stories-admin></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="tab-pane" data-pane="settings" hidden>
+    <div class="pane-head"><h2>Settings</h2></div>
+    <form class="settings-form" data-settings>
+      <label>Brand name<input name="brand"></label>
+      <label>Currency symbol<input name="currency" placeholder="Tk, ৳, $, AED…"></label>
+      <label class="check"><input type="checkbox" name="currencyAfter"> Show currency after the amount</label>
+      <label>WhatsApp number for orders<input name="whatsapp" placeholder="8801XXXXXXXXX (country code, no +)"></label>
+      <label>Bundle discount for a full look (%)<input name="bundleDiscount" type="number" min="0" max="90"></label>
+      <label>Hero label<input name="heroEyebrow"></label>
+      <label>Hero sub-label<input name="heroSub"></label>
+      <label>Runway label<input name="runwayLabel"></label>
+      <label>Runway title<input name="runwayTitle"></label>
+      <label class="full">Footer line<input name="footerNote"></label>
+    </form>
+  </section>
+</main>
+
+<!-- PRODUCT EDITOR -->
+<div class="modal" data-editor hidden>
+  <div class="modal-backdrop" data-close-editor></div>
+  <form class="editor-card" data-product-form>
+    <div class="editor-head"><h3 data-editor-title>Add product</h3><button type="button" data-close-editor>&times;</button></div>
+    <div class="editor-body">
+      <div class="img-slots">
+        <label class="img-slot" data-slot="front"><img alt=""><span>Front photo<br><small>click to upload</small></span><input type="file" accept="image/*" hidden></label>
+        <label class="img-slot" data-slot="back"><img alt=""><span>Back photo<br><small>optional — used when shoppers “turn” it</small></span><input type="file" accept="image/*" hidden></label>
+      </div>
+      <label class="check"><input type="checkbox" data-remove-bg checked> Remove background when uploading</label>
+      <div class="fields">
+        <label class="full">Name<input name="name" required></label>
+        <label>Price<input name="price" type="number" min="0" step="1" required></label>
+        <label>Category<input name="category" list="cats" placeholder="Tees, Outerwear…"><datalist id="cats" data-cats></datalist></label>
+        <label class="full">Sizes <small>(comma separated)</small><input name="sizes" placeholder="S, M, L, XL"></label>
+        <label class="full">Colours <small>(one per line: Name #hex)</small><textarea name="colors" rows="3" placeholder="Black #141414&#10;Forest #1f4d36"></textarea></label>
+        <label class="full">Description<textarea name="desc" rows="2"></textarea></label>
+        <label class="check full"><input type="checkbox" name="onRail"> Show on the hang rail (homepage)</label>
+      </div>
+    </div>
+    <div class="editor-foot">
+      <button type="button" class="btn-line danger" data-delete-product>Delete</button>
+      <button class="btn-dark" type="submit">Save product</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" data-toast></div>
+<div class="busy" data-busy hidden><span>Processing image…</span></div>
+
+<script src="js/defaults.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
