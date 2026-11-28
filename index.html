@@ -24,20 +24,18 @@
 </header>
 
 <!-- 01 · HANG RAIL -->
-<section class="rail-section" id="rail">
-  <div class="eyebrow-row">
-    <span class="eyebrow strong" data-setting="heroEyebrow">New Collection</span>
-    <span class="eyebrow-sep"></span>
-    <span class="eyebrow" data-setting="heroSub">Premium Streetwear</span>
+<section class="rail3d" id="rail" data-rail3d tabindex="0" aria-label="The rail: browse the collection">
+  <canvas aria-hidden="true"></canvas>
+  <div class="r3-top">
+    <span class="r3-meta"><i class="r3-dot"></i>Rail 01 · <span data-r3-count>00</span> pieces</span>
+    <span class="r3-meta r3-right"><span data-setting="heroEyebrow">New Collection</span> · <span data-setting="heroSub">Premium Streetwear</span></span>
   </div>
-  <div class="rail-wrap">
-    <div class="rail-bar"></div>
-    <div class="rail" data-rail></div>
-  </div>
-  <div class="rail-caption">
-    <div class="rail-name" data-rail-name>&nbsp;</div>
-    <a href="#shop" class="pill-btn">Shop the Collection</a>
-  </div>
+  <div class="r3-label" data-r3-label aria-hidden="true"></div>
+  <div class="r3-hint" data-r3-hint>Move along the rail</div>
+  <div class="r3-loading">Hanging the collection…</div>
+  <button type="button" class="r3-back" data-r3-close>← Back to the rail</button>
+  <aside class="r3-detail" data-r3-detail hidden></aside>
+  <ul class="sr-only" data-r3-list></ul>
 </section>
 
 <!-- 02 · RUNWAY + 03 · COMPLETE THE LOOK -->
@@ -162,5 +160,6 @@
 <script src="js/defaults.js"></script>
 <script src="js/store.js"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/rail3d.js"></script>
 </body>
 </html>

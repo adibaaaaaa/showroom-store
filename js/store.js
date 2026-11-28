@@ -125,4 +125,6 @@
 
   window.Store = Store;
   window.Cart = Cart;
+  // resolved by app.js once the storefront is set up (the 3D rail module waits for it)
+  window.shopReady = new Promise(r => { window.__shopReadyResolve = r; });
 })();

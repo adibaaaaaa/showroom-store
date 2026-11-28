@@ -22,61 +22,10 @@
     clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  const hangerSVG = `<svg class="hook" viewBox="0 0 24 40" aria-hidden="true"><path d="M7.5 8.5a4.5 4.5 0 1 1 6 4.2c-1.1.4-1.5 1.1-1.5 2.1V40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-
   /* =========================================================
-     01 · HANG RAIL
+     01 · THE RAIL is drawn in 3D by js/rail3d.js (Three.js).
      ========================================================= */
-  // only pieces with a side photo can hang on the rail
-  const railProducts = D.products.filter(p => p.onRail !== false && p.side);
-  const rail = $('[data-rail]');
-  const railName = $('[data-rail-name]');
-  /* Garments hang side-on like a real rack and swing round to face you when touched. */
-  const N = railProducts.length;
-  rail.innerHTML = railProducts.map((p, i) => `
-    <div class="hanger" role="button" tabindex="0" data-id="${p.id}"
-         style="--i:${i};--z:${N - i};--d:${(i * 0.07).toFixed(2)}s;--sway:${(5.5 + (i * 7 % 5) * 0.6).toFixed(1)}s;--sd:${(-(i * 1.3) % 6).toFixed(1)}s;--tilt:${(i % 3 - 1) * 4 + 6}deg"
-         aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}, ${money(p.price)}">
-      <div class="sway">
-        ${hangerSVG}
-        <div class="garment photo">
-          <img class="side-img" src="${esc(p.side)}" alt="" draggable="false">
-          <img class="face-img" src="${esc(p.front)}" alt="" draggable="false" loading="lazy">
-        </div>
-        <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
-      </div>
-    </div>`).join('');
-
-  let fronted = null;
-  function bringForward(h) {
-    if (fronted === h) return;
-    if (fronted) fronted.classList.remove('front');
-    fronted = h;
-    if (!h) { rail.classList.remove('has-front'); return; }
-    rail.classList.add('has-front');
-    h.classList.add('front');
-    // little swing as it turns, like a real hanger
-    h.classList.remove('swing'); void h.offsetWidth; h.classList.add('swing');
-    railName.textContent = Store.product(h.dataset.id).name;
-  }
-  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (canHover) {
-    rail.addEventListener('pointerover', e => { const h = e.target.closest('.hanger'); if (h) bringForward(h); });
-    rail.addEventListener('pointerleave', () => bringForward(null));
-  }
-  rail.addEventListener('click', e => {
-    const h = e.target.closest('.hanger'); if (!h) return;
-    // touch: first tap turns it to face you, second tap opens it
-    if (h !== fronted) { bringForward(h); return; }
-    openProduct(h.dataset.id);
-  });
-  rail.addEventListener('keydown', e => {
-    const h = e.target.closest('.hanger'); if (!h) return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProduct(h.dataset.id); }
-  });
-  rail.addEventListener('focusin', e => { const h = e.target.closest('.hanger'); if (h) bringForward(h); });
-  document.addEventListener('click', e => { if (!canHover && fronted && !e.target.closest('.rail')) bringForward(null); });
-  railName.textContent = canHover ? 'Hover a piece to turn it' : 'Tap a piece to turn it';
+  const railProducts = D.products.filter(p => p.onRail !== false && p.front);
 
   /* =========================================================
      PRODUCT MODAL — click a piece, turn it, pick a size
@@ -378,5 +327,13 @@
 
   /* reveal on scroll */
   const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { threshold: 0.15 });
-  $$('.rail-section, .runway-section, .stories-section, .shop-section').forEach(el => rv.observe(el));
+  $$('.runway-section, .stories-section, .shop-section').forEach(el => rv.observe(el));
+
+  /* hooks for the 3D rail (js/rail3d.js) */
+  window.ShopUI = {
+    openProduct, openCart: () => openCart(),
+    addToCart(item) { Cart.add(item); renderCart(); bumpCart(); toast(`${(Store.product(item.productId) || {}).name || 'Item'} added to bag`); },
+    toast
+  };
+  window.__shopReadyResolve && window.__shopReadyResolve();
 })();
