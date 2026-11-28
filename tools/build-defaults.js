@@ -10,11 +10,11 @@ const TOP = ['S', 'M', 'L', 'XL'], BOT = ['28', '30', '32', '34'];
 /* ---- Hang rail: one collection in several colourways, all shot the same way ---- */
 const R = (f) => `images/rail/${f}.webp`;
 const HOODIE = [['Sand', '#cdb89a', 'sand'], ['Forest', '#24503a', 'forest'], ['Black', '#1b1b1b', 'black'], ['Heather', '#a7a6a2', 'grey'], ['Charcoal', '#3d3f42', 'charcoal']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`hoodie-${k}`), back: R(`hoodie-${k}-back`), side: R(`hoodie-${k}-side`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`hoodie-${k}`), back: R(`hoodie-${k}-back`) }));
 const VARSITY = [['Forest', '#1f4a35', 'forest'], ['Black', '#191919', 'black'], ['Navy', '#1d2740', 'navy']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`varsity-${k}`), back: R(`hoodie-${k === 'navy' ? 'charcoal' : k}-back`), side: R(`varsity-${k}-side`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`varsity-${k}`), back: R(`hoodie-${k === 'navy' ? 'charcoal' : k}-back`) }));
 const CREW = [['Oat', '#d6c8ae', 'oat'], ['Black', '#1c1c1c', 'black'], ['Forest', '#25503b', 'forest']]
-  .map(([name, hex, k]) => ({ name, hex, image: R(`crew-${k}`), side: R(`crew-${k}-side`) }));
+  .map(([name, hex, k]) => ({ name, hex, image: R(`crew-${k}`) }));
 // a rail item = a product shown in one of its colourways (first colour is the one on the hanger)
 const variant = (id, name, price, category, list, first, desc, inGrid) => {
   const colors = [...list.filter(c => c.name === first), ...list.filter(c => c.name !== first)];

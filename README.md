@@ -14,7 +14,7 @@ It's a plain static site (HTML/CSS/JS) with no build step, so you can host it an
 
 Open **`admin.html`** (there's also a "Store admin" link in the footer).
 
-- **Products → + Add product**: upload a front photo, plus optional back and side photos, then set the name, price, sizes and colours.
+- **Products → + Add product**: upload a front photo, plus optional back and side photos (a side photo gives the side-on rack look — the admin page has photo tips), then set the name, price, sizes and colours.
   Leave **"Remove background"** ticked for photos on a plain white or light backdrop. The garment is cut out automatically so it hangs cleanly on the rail.
   Use the **Rail** switch to choose what hangs on the homepage, and drag rows to reorder them.
 - **Runway looks → + Add look**: upload a full-length model photo, add the pieces they're wearing, then click **📍 Place** and click the photo where that piece is.

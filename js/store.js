@@ -62,6 +62,12 @@
         footerNote: 'Made in small batches. Shipped with care.'
       }, this.data.settings || {});
       this.data.products ||= []; this.data.looks ||= []; this.data.stories ||= [];
+      // the generated demo side views were retired; drop references to them (your own uploads are kept)
+      const retired = /^images\/rail\/[a-z-]+-side\.webp$/;
+      for (const p of this.data.products) {
+        if (retired.test(p.side || '')) p.side = '';
+        for (const c of p.colors || []) if (retired.test(c.side || '')) delete c.side;
+      }
       return this.data;
     },
     async save() { await idbSet(KEY, this.data); this.isLocal = true; },

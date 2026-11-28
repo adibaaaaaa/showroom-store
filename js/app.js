@@ -30,12 +30,11 @@
   const railProducts = D.products.filter(p => p.onRail !== false);
   const rail = $('[data-rail]');
   const railName = $('[data-rail-name]');
-  /* Garments hang side-on like a real rack. Each one is a stack of image layers in 3D,
-     which gives the fabric thickness when it is seen edge-on. Touch/hover turns it to face you. */
-  const LAYERS = 18;
+  /* Garments with a side photo hang side-on like a real rack and swing round to face you when touched.
+     Garments without one hang facing you; touching lifts them forward. */
   const N = railProducts.length;
   rail.innerHTML = railProducts.map((p, i) => `
-    <div class="hanger" role="button" tabindex="0" data-id="${p.id}"
+    <div class="hanger ${p.side ? 'has-side' : 'no-side'}" role="button" tabindex="0" data-id="${p.id}"
          style="--i:${i};--z:${N - i};--d:${(i * 0.07).toFixed(2)}s;--sway:${(5.5 + (i * 7 % 5) * 0.6).toFixed(1)}s;--sd:${(-(i * 1.3) % 6).toFixed(1)}s;--tilt:${(i % 3 - 1) * 4 + 6}deg"
          aria-label="${esc(p.name)}, ${esc((p.colors[0] || {}).name || '')}, ${money(p.price)}">
       <div class="sway">
@@ -45,9 +44,8 @@
           <img class="side-img" src="${esc(p.side)}" alt="" draggable="false">
           <img class="face-img" src="${esc(p.front)}" alt="" draggable="false" loading="lazy">
         </div>` : `
-        <div class="garment stack" style="--fabric:${esc((p.colors[0] || {}).hex || '#777')};--mask:url('${esc(p.front)}')">
-          <img class="layer face" src="${esc(p.front)}" alt="" draggable="false">
-          ${Array.from({ length: LAYERS }, (_, k) => `<span class="layer fill" style="--k:${k + 1}" aria-hidden="true"></span>`).join('')}
+        <div class="garment photo front-only">
+          <img class="face-img" src="${esc(p.front)}" alt="" draggable="false">
         </div>`}
         <span class="tag"><span>${esc(p.name)}</span><b>${money(p.price)}</b></span>
       </div>
@@ -82,7 +80,7 @@
   });
   rail.addEventListener('focusin', e => { const h = e.target.closest('.hanger'); if (h) bringForward(h); });
   document.addEventListener('click', e => { if (!canHover && fronted && !e.target.closest('.rail')) bringForward(null); });
-  railName.textContent = canHover ? 'Hover a piece to turn it' : 'Tap a piece to turn it';
+  railName.textContent = canHover ? 'Hover a piece to take a closer look' : 'Tap a piece to take a closer look';
 
   /* =========================================================
      PRODUCT MODAL — click a piece, turn it, pick a size

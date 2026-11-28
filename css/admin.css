@@ -100,3 +100,7 @@ label.check { display: flex !important; align-items: center; gap: 8px; font-size
 
 .slot-rm { position: absolute; top: 8px; right: 8px; z-index: 2; display: none; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; font-size: 11px; color: #b3261e; }
 .img-slot.has .slot-rm { display: block; }
+
+.tips { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.tips strong { display: block; color: var(--ink); margin-bottom: 6px; }
+.tips ul { margin: 0 0 8px 18px; display: grid; gap: 4px; }
