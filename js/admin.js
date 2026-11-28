@@ -145,6 +145,12 @@
     const url = await processImage(f, { removeBg: $('[data-remove-bg]').checked });
     imgs[slot.dataset.slot] = url; $('img', slot).src = url; slot.classList.add('has'); inp.value = '';
   }));
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-rm-slot]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const slot = b.closest('.img-slot'); imgs[b.dataset.rmSlot] = '';
+    $('img', slot).removeAttribute('src'); slot.classList.remove('has');
+  });
   function parseColors(txt) {
     return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
       const m = l.match(/#([0-9a-f]{3}|[0-9a-f]{6})\b/i);
