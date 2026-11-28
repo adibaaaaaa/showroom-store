@@ -62,11 +62,19 @@
         footerNote: 'Made in small batches. Shipped with care.'
       }, this.data.settings || {});
       this.data.products ||= []; this.data.looks ||= []; this.data.stories ||= [];
-      // the generated demo side views were retired; drop references to them (your own uploads are kept)
-      const retired = /^images\/rail\/[a-z-]+-side\.webp$/;
-      for (const p of this.data.products) {
-        if (retired.test(p.side || '')) p.side = '';
-        for (const c of p.colors || []) if (retired.test(c.side || '')) delete c.side;
+      // demo side views: locally saved data from before they existed gets them from the published demo
+      // (only for demo products whose front photo is unchanged — your own uploads are never touched)
+      if (this.isLocal) {
+        const pub = await loadDefault();
+        for (const p of this.data.products) {
+          const d = (pub.products || []).find(x => x.id === p.id && x.front === p.front);
+          if (!d) continue;
+          if (!p.side && d.side) p.side = d.side;
+          for (const c of p.colors || []) {
+            const dc = (d.colors || []).find(x => x.name === c.name && x.image === c.image);
+            if (dc && dc.side && !c.side) c.side = dc.side;
+          }
+        }
       }
       return this.data;
     },

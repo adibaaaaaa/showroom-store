@@ -19,37 +19,42 @@
       "category": "Hoodies",
       "front": "images/rail/hoodie-sand.webp",
       "back": "images/rail/hoodie-sand-back.webp",
-      "side": "",
+      "side": "images/rail/hoodie-sand-side.webp",
       "colors": [
         {
           "name": "Sand",
           "hex": "#cdb89a",
           "image": "images/rail/hoodie-sand.webp",
-          "back": "images/rail/hoodie-sand-back.webp"
+          "back": "images/rail/hoodie-sand-back.webp",
+          "side": "images/rail/hoodie-sand-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#24503a",
           "image": "images/rail/hoodie-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/hoodie-forest-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1b1b1b",
           "image": "images/rail/hoodie-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/hoodie-black-side.webp"
         },
         {
           "name": "Heather",
           "hex": "#a7a6a2",
           "image": "images/rail/hoodie-grey.webp",
-          "back": "images/rail/hoodie-grey-back.webp"
+          "back": "images/rail/hoodie-grey-back.webp",
+          "side": "images/rail/hoodie-grey-side.webp"
         },
         {
           "name": "Charcoal",
           "hex": "#3d3f42",
           "image": "images/rail/hoodie-charcoal.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/hoodie-charcoal-side.webp"
         }
       ],
       "sizes": [
@@ -69,37 +74,42 @@
       "category": "Hoodies",
       "front": "images/rail/hoodie-forest.webp",
       "back": "images/rail/hoodie-forest-back.webp",
-      "side": "",
+      "side": "images/rail/hoodie-forest-side.webp",
       "colors": [
         {
           "name": "Forest",
           "hex": "#24503a",
           "image": "images/rail/hoodie-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/hoodie-forest-side.webp"
         },
         {
           "name": "Sand",
           "hex": "#cdb89a",
           "image": "images/rail/hoodie-sand.webp",
-          "back": "images/rail/hoodie-sand-back.webp"
+          "back": "images/rail/hoodie-sand-back.webp",
+          "side": "images/rail/hoodie-sand-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1b1b1b",
           "image": "images/rail/hoodie-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/hoodie-black-side.webp"
         },
         {
           "name": "Heather",
           "hex": "#a7a6a2",
           "image": "images/rail/hoodie-grey.webp",
-          "back": "images/rail/hoodie-grey-back.webp"
+          "back": "images/rail/hoodie-grey-back.webp",
+          "side": "images/rail/hoodie-grey-side.webp"
         },
         {
           "name": "Charcoal",
           "hex": "#3d3f42",
           "image": "images/rail/hoodie-charcoal.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/hoodie-charcoal-side.webp"
         }
       ],
       "sizes": [
@@ -119,22 +129,25 @@
       "category": "Sweatshirts",
       "front": "images/rail/crew-black.webp",
       "back": "",
-      "side": "",
+      "side": "images/rail/crew-black-side.webp",
       "colors": [
         {
           "name": "Black",
           "hex": "#1c1c1c",
-          "image": "images/rail/crew-black.webp"
+          "image": "images/rail/crew-black.webp",
+          "side": "images/rail/crew-black-side.webp"
         },
         {
           "name": "Oat",
           "hex": "#d6c8ae",
-          "image": "images/rail/crew-oat.webp"
+          "image": "images/rail/crew-oat.webp",
+          "side": "images/rail/crew-oat-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#25503b",
-          "image": "images/rail/crew-forest.webp"
+          "image": "images/rail/crew-forest.webp",
+          "side": "images/rail/crew-forest-side.webp"
         }
       ],
       "sizes": [
@@ -175,37 +188,42 @@
       "category": "Hoodies",
       "front": "images/rail/hoodie-grey.webp",
       "back": "images/rail/hoodie-grey-back.webp",
-      "side": "",
+      "side": "images/rail/hoodie-grey-side.webp",
       "colors": [
         {
           "name": "Heather",
           "hex": "#a7a6a2",
           "image": "images/rail/hoodie-grey.webp",
-          "back": "images/rail/hoodie-grey-back.webp"
+          "back": "images/rail/hoodie-grey-back.webp",
+          "side": "images/rail/hoodie-grey-side.webp"
         },
         {
           "name": "Sand",
           "hex": "#cdb89a",
           "image": "images/rail/hoodie-sand.webp",
-          "back": "images/rail/hoodie-sand-back.webp"
+          "back": "images/rail/hoodie-sand-back.webp",
+          "side": "images/rail/hoodie-sand-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#24503a",
           "image": "images/rail/hoodie-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/hoodie-forest-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1b1b1b",
           "image": "images/rail/hoodie-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/hoodie-black-side.webp"
         },
         {
           "name": "Charcoal",
           "hex": "#3d3f42",
           "image": "images/rail/hoodie-charcoal.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/hoodie-charcoal-side.webp"
         }
       ],
       "sizes": [
@@ -225,22 +243,25 @@
       "category": "Sweatshirts",
       "front": "images/rail/crew-oat.webp",
       "back": "",
-      "side": "",
+      "side": "images/rail/crew-oat-side.webp",
       "colors": [
         {
           "name": "Oat",
           "hex": "#d6c8ae",
-          "image": "images/rail/crew-oat.webp"
+          "image": "images/rail/crew-oat.webp",
+          "side": "images/rail/crew-oat-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1c1c1c",
-          "image": "images/rail/crew-black.webp"
+          "image": "images/rail/crew-black.webp",
+          "side": "images/rail/crew-black-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#25503b",
-          "image": "images/rail/crew-forest.webp"
+          "image": "images/rail/crew-forest.webp",
+          "side": "images/rail/crew-forest-side.webp"
         }
       ],
       "sizes": [
@@ -260,25 +281,28 @@
       "category": "Hoodies",
       "front": "images/rail/varsity-forest.webp",
       "back": "images/rail/hoodie-forest-back.webp",
-      "side": "",
+      "side": "images/rail/varsity-forest-side.webp",
       "colors": [
         {
           "name": "Forest",
           "hex": "#1f4a35",
           "image": "images/rail/varsity-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/varsity-forest-side.webp"
         },
         {
           "name": "Black",
           "hex": "#191919",
           "image": "images/rail/varsity-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/varsity-black-side.webp"
         },
         {
           "name": "Navy",
           "hex": "#1d2740",
           "image": "images/rail/varsity-navy.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/varsity-navy-side.webp"
         }
       ],
       "sizes": [
@@ -298,37 +322,42 @@
       "category": "Hoodies",
       "front": "images/rail/hoodie-black.webp",
       "back": "images/rail/hoodie-black-back.webp",
-      "side": "",
+      "side": "images/rail/hoodie-black-side.webp",
       "colors": [
         {
           "name": "Black",
           "hex": "#1b1b1b",
           "image": "images/rail/hoodie-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/hoodie-black-side.webp"
         },
         {
           "name": "Sand",
           "hex": "#cdb89a",
           "image": "images/rail/hoodie-sand.webp",
-          "back": "images/rail/hoodie-sand-back.webp"
+          "back": "images/rail/hoodie-sand-back.webp",
+          "side": "images/rail/hoodie-sand-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#24503a",
           "image": "images/rail/hoodie-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/hoodie-forest-side.webp"
         },
         {
           "name": "Heather",
           "hex": "#a7a6a2",
           "image": "images/rail/hoodie-grey.webp",
-          "back": "images/rail/hoodie-grey-back.webp"
+          "back": "images/rail/hoodie-grey-back.webp",
+          "side": "images/rail/hoodie-grey-side.webp"
         },
         {
           "name": "Charcoal",
           "hex": "#3d3f42",
           "image": "images/rail/hoodie-charcoal.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/hoodie-charcoal-side.webp"
         }
       ],
       "sizes": [
@@ -369,37 +398,42 @@
       "category": "Hoodies",
       "front": "images/rail/hoodie-charcoal.webp",
       "back": "images/rail/hoodie-charcoal-back.webp",
-      "side": "",
+      "side": "images/rail/hoodie-charcoal-side.webp",
       "colors": [
         {
           "name": "Charcoal",
           "hex": "#3d3f42",
           "image": "images/rail/hoodie-charcoal.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/hoodie-charcoal-side.webp"
         },
         {
           "name": "Sand",
           "hex": "#cdb89a",
           "image": "images/rail/hoodie-sand.webp",
-          "back": "images/rail/hoodie-sand-back.webp"
+          "back": "images/rail/hoodie-sand-back.webp",
+          "side": "images/rail/hoodie-sand-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#24503a",
           "image": "images/rail/hoodie-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/hoodie-forest-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1b1b1b",
           "image": "images/rail/hoodie-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/hoodie-black-side.webp"
         },
         {
           "name": "Heather",
           "hex": "#a7a6a2",
           "image": "images/rail/hoodie-grey.webp",
-          "back": "images/rail/hoodie-grey-back.webp"
+          "back": "images/rail/hoodie-grey-back.webp",
+          "side": "images/rail/hoodie-grey-side.webp"
         }
       ],
       "sizes": [
@@ -419,25 +453,28 @@
       "category": "Hoodies",
       "front": "images/rail/varsity-navy.webp",
       "back": "images/rail/hoodie-charcoal-back.webp",
-      "side": "",
+      "side": "images/rail/varsity-navy-side.webp",
       "colors": [
         {
           "name": "Navy",
           "hex": "#1d2740",
           "image": "images/rail/varsity-navy.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/varsity-navy-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#1f4a35",
           "image": "images/rail/varsity-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/varsity-forest-side.webp"
         },
         {
           "name": "Black",
           "hex": "#191919",
           "image": "images/rail/varsity-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/varsity-black-side.webp"
         }
       ],
       "sizes": [
@@ -457,22 +494,25 @@
       "category": "Sweatshirts",
       "front": "images/rail/crew-forest.webp",
       "back": "",
-      "side": "",
+      "side": "images/rail/crew-forest-side.webp",
       "colors": [
         {
           "name": "Forest",
           "hex": "#25503b",
-          "image": "images/rail/crew-forest.webp"
+          "image": "images/rail/crew-forest.webp",
+          "side": "images/rail/crew-forest-side.webp"
         },
         {
           "name": "Oat",
           "hex": "#d6c8ae",
-          "image": "images/rail/crew-oat.webp"
+          "image": "images/rail/crew-oat.webp",
+          "side": "images/rail/crew-oat-side.webp"
         },
         {
           "name": "Black",
           "hex": "#1c1c1c",
-          "image": "images/rail/crew-black.webp"
+          "image": "images/rail/crew-black.webp",
+          "side": "images/rail/crew-black-side.webp"
         }
       ],
       "sizes": [
@@ -492,25 +532,28 @@
       "category": "Hoodies",
       "front": "images/rail/varsity-black.webp",
       "back": "images/rail/hoodie-black-back.webp",
-      "side": "",
+      "side": "images/rail/varsity-black-side.webp",
       "colors": [
         {
           "name": "Black",
           "hex": "#191919",
           "image": "images/rail/varsity-black.webp",
-          "back": "images/rail/hoodie-black-back.webp"
+          "back": "images/rail/hoodie-black-back.webp",
+          "side": "images/rail/varsity-black-side.webp"
         },
         {
           "name": "Forest",
           "hex": "#1f4a35",
           "image": "images/rail/varsity-forest.webp",
-          "back": "images/rail/hoodie-forest-back.webp"
+          "back": "images/rail/hoodie-forest-back.webp",
+          "side": "images/rail/varsity-forest-side.webp"
         },
         {
           "name": "Navy",
           "hex": "#1d2740",
           "image": "images/rail/varsity-navy.webp",
-          "back": "images/rail/hoodie-charcoal-back.webp"
+          "back": "images/rail/hoodie-charcoal-back.webp",
+          "side": "images/rail/varsity-navy-side.webp"
         }
       ],
       "sizes": [
